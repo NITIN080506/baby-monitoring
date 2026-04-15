@@ -118,6 +118,8 @@ function Dashboard() {
   const total = events.length;
   const moves = events.filter(e => e.type === "baby_moved").length;
   const cries = events.filter(e => e.type === "cry_detected").length;
+  const videoFeedUrl =
+    process.env.REACT_APP_VIDEO_URL || "http://10.246.0.74:5000/video";
 
   return (
     <div className="dashboard">
@@ -157,7 +159,7 @@ function Dashboard() {
           >
             {status === "on" ? (
               <img
-                src="https://10.246.0.74:5000/video"
+                src={videoFeedUrl}
                 alt="feed"
                 style={{
                   width: "100%",
