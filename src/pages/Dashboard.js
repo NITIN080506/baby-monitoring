@@ -157,7 +157,7 @@ function Dashboard() {
           >
             {status === "on" ? (
               <img
-                src="http://10.246.0.74:5000/video"
+                src="https://10.246.0.74:5000/video"
                 alt="feed"
                 style={{
                   width: "100%",
