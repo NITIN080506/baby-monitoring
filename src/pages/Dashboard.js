@@ -118,8 +118,10 @@ function Dashboard() {
   const total = events.length;
   const moves = events.filter(e => e.type === "baby_moved").length;
   const cries = events.filter(e => e.type === "cry_detected").length;
+  const localVideoFeedUrl = "http://10.246.0.74:5000/video";
   const videoFeedUrl =
-    process.env.REACT_APP_VIDEO_URL || "http://10.246.0.74:5000/video";
+    process.env.REACT_APP_VIDEO_URL ||
+    (window.location.hostname === "localhost" ? localVideoFeedUrl : "");
 
   return (
     <div className="dashboard">
